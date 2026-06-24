@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wall Panel Co. — Design your panelled wall, to the millimetre</title>
+
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+  /* ---- Hero ---- */
+  .hero {
+    padding: var(--space-5) 0 var(--space-4);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .hero-copy .measure-label { margin-bottom: var(--space-2); display: block; }
+
+  .hero-copy h1 { margin-bottom: var(--space-3); }
+  .hero-copy h1 em {
+    font-style: normal;
+    color: var(--measure);
+  }
+
+  .hero-copy p.lede { margin-bottom: var(--space-4); }
+
+  .hero-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+  .hero-stats {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--moulding-line);
+  }
+  .hero-stat .stat-num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--ink);
+    display: block;
+  }
+  .hero-stat .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---- Signature element: self-drawing blueprint wall ---- */
+  .blueprint {
+    background: var(--white);
+    border: 1px solid var(--moulding-line);
+    padding: var(--space-3);
+    position: relative;
+  }
+
+  .blueprint svg { width: 100%; height: auto; display: block; }
+
+  .blueprint-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+
+  .draw-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 1.8s ease forwards;
+  }
+  .draw-line.d1 { animation-delay: 0.1s; }
+  .draw-line.d2 { animation-delay: 0.5s; }
+  .draw-line.d3 { animation-delay: 0.5s; }
+  .draw-line.d4 { animation-delay: 0.9s; }
+  .draw-line.d5 { animation-delay: 0.9s; }
+  .draw-line.d6 { animation-delay: 0.9s; }
+  .fade-in {
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards;
+  }
+  .fade-in.f1 { animation-delay: 1.5s; }
+  .fade-in.f2 { animation-delay: 1.7s; }
+  .fade-in.f3 { animation-delay: 1.9s; }
+
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .draw-line { stroke-dashoffset: 0; animation: none; }
+    .fade-in { opacity: 1; animation: none; }
+  }
+
+  /* ---- How it works ---- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  .step {
+    padding: var(--space-3) 0 0;
+    border-top: 1px solid var(--moulding-line);
+  }
+  .step .measure-label { display: block; margin-bottom: var(--space-1); }
+  .step h3 { margin-bottom: 0.5em; }
+  .step p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ---- Feature grid ---- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--moulding-line);
+    border: 1px solid var(--moulding-line);
+    margin-top: var(--space-4);
+  }
+  .feature {
+    background: var(--paper);
+    padding: var(--space-3);
+  }
+  .feature .measure-label { display: block; margin-bottom: var(--space-2); }
+  .feature h3 { font-size: 1rem; margin-bottom: 0.4em; }
+  .feature p { font-size: 0.88rem; color: var(--ink-soft); }
+
+  /* ---- CTA band ---- */
+  .cta-band {
+    background: var(--ink);
+    color: var(--paper);
+    padding: var(--space-5) var(--space-4);
+    margin: var(--space-5) calc(-1 * var(--space-4));
+    text-align: center;
+  }
+  .cta-band h2 { color: var(--paper); margin-bottom: var(--space-2); }
+  .cta-band p { color: #C9C5BA; max-width: 50ch; margin: 0 auto var(--space-3); }
+  .cta-band .btn--primary { background: var(--measure); border-color: var(--measure); }
+  .cta-band .btn--primary:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="site-logo">
+    <span>Wall Panel Co.</span>
+    <span class="logo-mark">[437×267]</span>
+  </a>
+  <nav class="site-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="tool.html">Tool</a>
+    <a href="contact.html">Contact</a>
+    <a href="tool.html" class="nav-cta">Open the Tool →</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="measure-label">Free configurator — no signup</span>
+      <h1>Design your panelled wall <em>to the millimetre.</em></h1>
+      <p class="lede">Set your wall dimensions, choose a layout, drop in obstructions, sockets and lights — and get an exact cut list before you buy a single length of moulding.</p>
+      <div class="hero-actions">
+        <a href="tool.html" class="btn btn--primary">Open the tool</a>
+        <a href="#how-it-works" class="btn btn--ghost">How it works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-num">±1mm</span>
+          <span class="stat-label">Cut precision</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">12+</span>
+          <span class="stat-label">Layout variables</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">£0</span>
+          <span class="stat-label">To plan your wall</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blueprint crop-marks" role="img" aria-label="Animated line drawing of a panelled wall with dimension annotations, previewing the tool's output style.">
+      <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- wall outline -->
+        <rect class="draw-line d1" x="40" y="20" width="340" height="230" fill="none" stroke="#23211D" stroke-width="1.5"/>
+        <!-- skirting -->
+        <rect class="draw-line d2" x="40" y="232" width="340" height="18" fill="none" stroke="#9C8662" stroke-width="1.2"/>
+        <!-- panels row -->
+        <rect class="draw-line d2" x="58" y="40" width="80" height="150" fill="none" stroke="#5C7C8A" stroke-width="1.2"/>
+        <rect class="draw-line d3" x="150" y="40" width="55" height="150" fill="none" stroke="#5C7C8A" stroke-width="1.2"/>
+        <rect class="draw-line d3" x="217" y="40" width="80" height="150" fill="none" stroke="#5C7C8A" stroke-width="1.2"/>
+        <rect class="draw-line d4" x="309" y="40" width="55" height="150" fill="none" stroke="#5C7C8A" stroke-width="1.2"/>
+        <!-- dimension line top -->
+        <line class="draw-line d5" x1="40" y1="8" x2="380" y2="8" stroke="#B6432E" stroke-width="1" />
+        <line class="draw-line d5" x1="40" y1="3" x2="40" y2="13" stroke="#B6432E" stroke-width="1" />
+        <line class="draw-line d5" x1="380" y1="3" x2="380" y2="13" stroke="#B6432E" stroke-width="1" />
+        <!-- dimension line side -->
+        <line class="draw-line d6" x1="395" y1="20" x2="395" y2="250" stroke="#B6432E" stroke-width="1" />
+        <line class="draw-line d6" x1="390" y1="20" x2="400" y2="20" stroke="#B6432E" stroke-width="1" />
+        <line class="draw-line d6" x1="390" y1="250" x2="400" y2="250" stroke="#B6432E" stroke-width="1" />
+
+        <text class="fade-in f1" x="210" y="2" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#B6432E">437 cm</text>
+        <text class="fade-in f1" x="410" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#B6432E" transform="rotate(90 410 138)">267 cm</text>
+
+        <text class="fade-in f2" x="98" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#5C7C8A">P1</text>
+        <text class="fade-in f2" x="177" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#5C7C8A">P2</text>
+        <text class="fade-in f2" x="257" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#5C7C8A">P3</text>
+        <text class="fade-in f2" x="336" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#5C7C8A">P4</text>
+
+        <text class="fade-in f3" x="40" y="270" font-family="JetBrains Mono, monospace" font-size="9" fill="#23211D">Total moulding: 18.6m</text>
+      </svg>
+      <div class="blueprint-caption">
+        <span>fig. 01 — live preview</span>
+        <span>generated by the tool</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <span class="measure-label">How it works</span>
+    <h2>Three steps from wall to wall.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="measure-label measure-label--slate">01 — Measure</span>
+        <h3>Set your wall</h3>
+        <p>Enter your wall's width and height, plus ceiling, skirting, and panel gaps — every measurement that affects the final cut.</p>
+      </div>
+      <div class="step">
+        <span class="measure-label measure-label--slate">02 — Configure</span>
+        <h3>Build the layout</h3>
+        <p>Choose single or double rows, mix full-height panels with split panels, add sockets, TVs, lighting, artwork and wallpaper.</p>
+      </div>
+      <div class="step">
+        <span class="measure-label measure-label--slate">03 — Build</span>
+        <h3>Get your cut list</h3>
+        <p>Download an exact cut list and a rendered preview — know precisely what to buy before you order a single length.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <hr class="section-rule">
+  </section>
+
+  <section class="section">
+    <span class="measure-label">What's inside</span>
+    <h2>Built for real walls, not templates.</h2>
+    <div class="features">
+      <div class="feature">
+        <span class="measure-label">Layout</span>
+        <h3>Mixed panel rows</h3>
+        <p>Combine full-height single panels with split double rows on the same wall.</p>
+      </div>
+      <div class="feature">
+        <span class="measure-label">Obstructions</span>
+        <h3>Sockets &amp; fittings</h3>
+        <p>Mark out switches, sockets, radiators or vents so panels work around them.</p>
+      </div>
+      <div class="feature">
+        <span class="measure-label">Fixtures</span>
+        <h3>TVs &amp; wall lights</h3>
+        <p>Position a television and sconces, with adjustable size and style.</p>
+      </div>
+      <div class="feature">
+        <span class="measure-label">Finish</span>
+        <h3>Paint, paper &amp; art</h3>
+        <p>Preview real paint colours, upload wallpaper, and hang artwork in-frame.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Stop guessing your cut list.</h2>
+    <p>Set your dimensions once and get an exact, downloadable plan — free, no account needed.</p>
+    <a href="tool.html" class="btn btn--primary">Open the tool →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Wall Panel Co.</div>
+      <p class="footer-tagline">A free configurator for planning panelled walls — measured, mapped, and ready to build.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tool.html">Tool</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="contact.html">Get in touch</a></li>
+        <li><a href="#" onclick="return false;">Affiliate disclosure</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Wall Panel Co.</span>
+    <span>Built measurement-first.</span>
+  </div>
+</footer>
+
+</body>
+</html>

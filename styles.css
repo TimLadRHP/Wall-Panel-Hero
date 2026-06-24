@@ -1,0 +1,326 @@
+/* =============================================================================
+   WALL PANEL CO. — DESIGN SYSTEM
+   -----------------------------------------------------------------------------
+   Design language: technical/architectural drawing. The site borrows its visual
+   vocabulary directly from what the tool itself produces — dimension lines,
+   crop-mark corners, measurement type — rather than generic "home decor" soft
+   styling. Paper background, ink text, timber structure colour, measure-red
+   accent (like a tape measure or red pencil annotation), slate-blue secondary.
+   ============================================================================= */
+
+:root {
+  /* ---- Color tokens ---- */
+  --paper:        #EDEAE2;
+  --paper-dim:     #E3DFD4;
+  --ink:          #23211D;
+  --ink-soft:     #5A564C;
+  --moulding:     #9C8662;
+  --moulding-line: #C8BCA2;
+  --measure:      #B6432E;
+  --measure-dark: #93341F;
+  --slate:        #5C7C8A;
+  --white:        #FFFFFF;
+
+  /* ---- Type tokens ---- */
+  --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+  --font-body:    'Inter', -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ---- Utility: measurement label style, used for eyebrows, tags, captions ---- */
+.measure-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--measure);
+}
+
+.measure-label--slate { color: var(--slate); }
+.measure-label--ink { color: var(--ink-soft); }
+
+/* ---- Crop-mark corner decoration: echoes technical drawing crop marks ---- */
+.crop-marks {
+  position: relative;
+}
+.crop-marks::before,
+.crop-marks::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--moulding-line);
+  pointer-events: none;
+}
+.crop-marks::before {
+  top: -1px; left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+.crop-marks::after {
+  bottom: -1px; right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+/* =============================================================================
+   HEADER / NAV
+   ============================================================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  background: rgba(237, 234, 226, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--moulding-line);
+}
+
+.site-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.site-logo .logo-mark {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--measure);
+  letter-spacing: 0.05em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.site-nav a {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0.3em 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--ink);
+  border-color: var(--measure);
+}
+
+.site-nav a.active {
+  color: var(--ink);
+  border-color: var(--measure);
+}
+
+.nav-cta {
+  font-family: var(--font-mono) !important;
+  background: var(--ink);
+  color: var(--paper) !important;
+  padding: 0.55em 1.1em !important;
+  border-radius: 2px;
+  border-bottom: none !important;
+}
+.nav-cta:hover {
+  background: var(--measure) !important;
+  color: var(--white) !important;
+}
+
+/* =============================================================================
+   FOOTER
+   ============================================================================= */
+
+.site-footer {
+  border-top: 1px solid var(--moulding-line);
+  padding: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-4);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: var(--space-1);
+}
+
+.footer-tagline {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  max-width: 32ch;
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--measure);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+
+.footer-col a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.footer-col a:hover { color: var(--ink); }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: var(--space-4) auto 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--moulding-line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================================================
+   SHARED LAYOUT
+   ============================================================================= */
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 var(--space-4); }
+
+.section { padding: var(--space-5) 0; }
+.section--tight { padding: var(--space-4) 0; }
+
+.section-rule {
+  border: none;
+  border-top: 1px solid var(--moulding-line);
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0; }
+p.lede {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 50ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.9em 1.6em;
+  border-radius: 2px;
+  border: 1.5px solid var(--ink);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--primary:hover {
+  background: var(--measure);
+  border-color: var(--measure);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--moulding-line);
+}
+.btn--ghost:hover {
+  border-color: var(--ink);
+}
+
+a.btn:focus-visible, .site-nav a:focus-visible {
+  outline: 2px solid var(--measure);
+  outline-offset: 3px;
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tool — Wall Panel Co.</title>
+
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+  /* ---- Override the shared max-width for this page only ----
+     The tool needs every pixel of screen width available.
+     The intro and notes sections stay readable-width centred;
+     only the iframe frame breaks out to full viewport width.   */
+  body.tool-page main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .tool-constrained {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+
+  .tool-intro {
+    padding: var(--space-4) 0 var(--space-3);
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-4);
+    align-items: end;
+  }
+
+  .tool-intro h1 { margin-bottom: var(--space-2); }
+  .tool-intro p.lede { margin-bottom: 0; }
+
+  .tool-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--moulding-line);
+    padding-top: var(--space-2);
+  }
+  .tool-meta div { display: flex; justify-content: space-between; padding: 0.3em 0; }
+  .tool-meta span:last-child { color: var(--ink); }
+
+  /* ---- Full-bleed iframe wrapper ---- */
+  .tool-frame-wrap {
+    width: 100%;
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--moulding-line);
+    border-bottom: 1px solid var(--moulding-line);
+    background: var(--white);
+  }
+
+  .tool-frame-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-1) var(--space-3);
+    border-bottom: 1px solid var(--moulding-line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  .tool-frame-bar .dots { display: flex; gap: 6px; }
+  .tool-frame-bar .dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--moulding-line);
+    display: inline-block;
+  }
+
+  /* iframe fills full viewport width and nearly full viewport height,
+     so the tool feels like a proper app panel, not a box on a page   */
+  iframe.tool-frame {
+    width: 100%;
+    height: calc(100vh - 120px);
+    min-height: 700px;
+    border: none;
+    display: block;
+  }
+
+  /* ---- Notes and disclosure stay centred/readable ---- */
+  .tool-notes {
+    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+  .tool-note { border-top: 1px solid var(--moulding-line); padding-top: var(--space-2); }
+  .tool-note .measure-label { display: block; margin-bottom: 0.5em; }
+  .tool-note p { font-size: 0.9rem; color: var(--ink-soft); }
+
+  .disclosure {
+    margin-top: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border: 1px dashed var(--moulding-line);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  .disclosure strong { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .tool-intro { grid-template-columns: 1fr; }
+    .tool-notes { grid-template-columns: 1fr; }
+    iframe.tool-frame { height: 92vh; min-height: 600px; }
+  }
+</style>
+</head>
+<body class="tool-page">
+
+<header class="site-header">
+  <a href="index.html" class="site-logo">
+    <span>Wall Panel Co.</span>
+    <span class="logo-mark">[437×267]</span>
+  </a>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="tool.html" class="active">Tool</a>
+    <a href="contact.html">Contact</a>
+    <a href="tool.html" class="nav-cta">Open the Tool →</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="tool-constrained">
+    <section class="tool-intro">
+      <div>
+        <span class="measure-label">The configurator</span>
+        <h1>Build your wall.</h1>
+        <p class="lede">Adjust every dimension on the left, watch your wall update live, and download an exact cut list when you're ready to build.</p>
+      </div>
+      <div class="tool-meta">
+        <div><span>Cost</span><span>Free, no account</span></div>
+        <div><span>Output</span><span>PNG render + cut list</span></div>
+        <div><span>Best on</span><span>Desktop, wide screen</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="tool-frame-wrap crop-marks">
+    <div class="tool-frame-bar">
+      <span>fig. 02 — live configurator</span>
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!--
+      EMBEDDING THE SHINY APP
+      ---------------------------------------------------------------------
+      Replace the src= URL below with wherever your Shiny app is actually
+      hosted (e.g. your shinyapps.io URL once deployed). Until then, this
+      points at a placeholder and shows the fallback message below it.
+
+      If your hosting provider blocks iframe embedding by default (some do,
+      for security), you may need to allow framing for this domain in your
+      Shiny Server / shinyapps.io settings.
+    -->
+    <iframe
+      class="tool-frame"
+      src="https://wallpanelhero.shinyapps.io/Downloads/"
+      title="Wall Panel Configuration Tool"
+      loading="lazy"
+      allow="clipboard-write">
+    </iframe>
+
+  </section>
+
+  <div class="tool-constrained">
+    <div class="tool-notes">
+    <div class="tool-note">
+      <span class="measure-label measure-label--slate">Tip</span>
+      <p>Start with wall width and height — every other measurement is calculated relative to these two.</p>
+    </div>
+    <div class="tool-note">
+      <span class="measure-label measure-label--slate">Tip</span>
+      <p>Use the Paint Colour Library dropdown to preview named shades before committing to a custom hex.</p>
+    </div>
+    <div class="tool-note">
+      <span class="measure-label measure-label--slate">Tip</span>
+      <p>The cut list at the bottom of the render updates live — screenshot or download it before you order materials.</p>
+    </div>
+  </div>
+
+  <div class="disclosure">
+    <strong>Affiliate disclosure.</strong> Some product links shown alongside your results may be affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. This never affects what the tool recommends.
+  </div>
+
+  </div><!-- /.tool-constrained -->
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Wall Panel Co.</div>
+      <p class="footer-tagline">A free configurator for planning panelled walls — measured, mapped, and ready to build.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tool.html">Tool</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="contact.html">Get in touch</a></li>
+        <li><a href="#" onclick="return false;">Affiliate disclosure</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Wall Panel Co.</span>
+    <span>Built measurement-first.</span>
+  </div>
+</footer>
+
+</body>
+</html>

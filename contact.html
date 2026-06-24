@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Wall Panel Co.</title>
+
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+
+  .contact-layout {
+    padding: var(--space-4) 0 var(--space-5);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .contact-intro h1 { margin-bottom: var(--space-2); }
+  .contact-intro p.lede { margin-bottom: var(--space-4); }
+
+  .contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .channel {
+    border-top: 1px solid var(--moulding-line);
+    padding-top: var(--space-2);
+  }
+  .channel .measure-label { display: block; margin-bottom: 0.4em; }
+  .channel a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+  .channel a:hover { color: var(--measure); }
+  .channel p { font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.3em; }
+
+  /* ---- Form, styled like a spec sheet ---- */
+  .contact-form {
+    background: var(--white);
+    border: 1px solid var(--moulding-line);
+  }
+
+  .form-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-1) var(--space-3);
+    border-bottom: 1px solid var(--moulding-line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+
+  form { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+
+  .field { display: flex; flex-direction: column; gap: 0.4em; }
+
+  .field label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0.75em 0.9em;
+    border: 1px solid var(--moulding-line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 2px;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--measure);
+    background: var(--white);
+  }
+
+  .field textarea { resize: vertical; min-height: 120px; font-family: var(--font-body); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+
+  .form-submit {
+    margin-top: var(--space-1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+
+  .btn--full { width: 100%; justify-content: center; }
+
+  @media (max-width: 860px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="site-logo">
+    <span>Wall Panel Co.</span>
+    <span class="logo-mark">[437×267]</span>
+  </a>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="tool.html">Tool</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="tool.html" class="nav-cta">Open the Tool →</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="contact-layout">
+
+    <div>
+      <div class="contact-intro">
+        <span class="measure-label">Get in touch</span>
+        <h1>Questions, feedback,<br>or a feature request?</h1>
+        <p class="lede">Whether you've spotted something off in a cut list or want a feature the tool doesn't have yet — we read every message.</p>
+      </div>
+
+      <div class="contact-channels">
+        <div class="channel">
+          <span class="measure-label measure-label--slate">Email</span>
+          <a href="mailto:hello@wallpanel.co">hello@wallpanel.co</a>
+          <p>For general questions, partnership or supplier enquiries.</p>
+        </div>
+        <div class="channel">
+          <span class="measure-label measure-label--slate">Feature requests</span>
+          <a href="mailto:feedback@wallpanel.co">feedback@wallpanel.co</a>
+          <p>Tell us what's missing — obstructions, layouts, finishes, anything.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form crop-marks">
+      <div class="form-bar">
+        <span>fig. 03 — contact form</span>
+        <span>response in 2–3 days</span>
+      </div>
+
+      <!--
+        FORM SUBMISSION
+        -----------------------------------------------------------------
+        This is a static, front-end-only form. To actually receive
+        submissions you'll need to either:
+          1. Point the form's "action" at a form backend (e.g. Formspree,
+             Basin, Netlify Forms if hosted on Netlify), or
+          2. Wire up a small server-side endpoint yourself.
+        Right now it doesn't send anywhere — swap the action="" below
+        once you've picked an option.
+      -->
+      <form action="#" method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option>General question</option>
+            <option>Feature request</option>
+            <option>Bug report</option>
+            <option>Supplier / partnership enquiry</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Tell us what's on your mind..."></textarea>
+        </div>
+
+        <div class="form-submit">
+          <span class="form-note">We don't share your details.</span>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">Send message</button>
+      </form>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Wall Panel Co.</div>
+      <p class="footer-tagline">A free configurator for planning panelled walls — measured, mapped, and ready to build.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tool.html">Tool</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="contact.html">Get in touch</a></li>
+        <li><a href="#" onclick="return false;">Affiliate disclosure</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Wall Panel Co.</span>
+    <span>Built measurement-first.</span>
+  </div>
+</footer>
+
+</body>
+</html>
